@@ -95,19 +95,14 @@ The project was developed with **Python 3.13**. Both API keys below are availabl
    pip install -r requirements.txt
    ```
 
-3. Get your API keys.
-
-   - Gemini: https://aistudio.google.com/apikey
-   - Groq: https://console.groq.com/keys
-
-4. Create a `.env` file in the project root.
+3. Create a `.env` file in the project root.
 
    ```
    GEMINI_API_KEY=your_gemini_api_key
    GROQ_API_KEY=your_groq_api_key
    ```
 
-5. Run the app from the project root.
+4. Run the app from the project root.
 
    ```bash
    streamlit run app.py
