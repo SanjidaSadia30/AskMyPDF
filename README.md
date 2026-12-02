@@ -30,17 +30,15 @@ Three suggested questions are generated from the document. Click one or type you
 
 ## Key Features
 
-- **Evidence-based answers.** Each claim comes with a verbatim quote and its page number, under a "Source evidence" section.
-- **Two-stage verification.** The code first checks that every quote exists in the retrieved text, then a second LLM pass checks that the quote actually supports the claim. Unverified claims are dropped.
-- **"Not in the document" handling.** When the PDF has no relevant information, the app says so.
-- **Full-document summary.** Long PDFs are summarized section by section, then combined into one coherent summary.
-- **Suggested questions.** Three short, diverse questions are generated from evenly spaced parts of the document.
-- **Follow-up questions.** Short follow-ups such as "tell me more" use the previous question as context.
-- **Bangla and English questions.** Questions can be asked in either language; answers are written in English.
-- **Embedding cache.** Each PDF is embedded once and reused, keyed by the file's SHA-256 hash and the chunking and embedding settings.
-- **Provider fallback.** Gemini is used first. If a call or its output validation fails, the request is retried with Groq.
-- **Limits.** Text-based PDFs only, up to 10 MB and 50 pages, 10 questions per PDF, 500 characters per question.
-
+- **Evidence-based answers.** Every claim comes with a verbatim quote and its page number.
+- **Two-stage verification.** Quotes are checked against the retrieved text, then an LLM confirms they support the claim. Unverified claims are dropped.
+- **"Not in the document" handling.** If the PDF has no relevant information, the app says so.
+- **Full-document summary.** Long PDFs are summarized section by section, then combined into one summary.
+- **Suggested questions.** Three diverse questions are generated from across the document.
+- **Follow-up questions.** Short follow-ups like "tell me more" use the previous question as context.
+- **Bangla and English questions.** Ask in either language; answers are in English.
+- **Provider fallback.** Gemini first, with Groq as fallback.
+  
 ## How It Works
 
 1. **Load.** PyMuPDF extracts text page by page. Scanned, encrypted, empty and oversized files are rejected with a clear message.
